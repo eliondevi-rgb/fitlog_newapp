@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.git/
+.gitignore
+.env
+data/
+*.db
+*.sqlite3
+*.zip
+.vscode/
+.idea/
+README.md
+TZ.md
