@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Вход и регистрация в личном дневнике тренировок FitLog.">
+  <title>Вход и регистрация — FitLog</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html" aria-label="FitLog — на главную страницу">
+        <img src="img/logo.svg" alt="Логотип FitLog — дневник тренировок" width="44" height="44">
+        <span class="brand-name">Fit<span class="brand-accent">Log</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Главная</a></li>
+          <li><a class="nav-link" href="catalog.html">Упражнения</a></li>
+          <li><a class="nav-link" href="exercise.html">Разбор техники</a></li>
+          <li><a class="nav-link" href="diary.html">Мой дневник</a></li>
+          <li><a class="nav-link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+      <div id="nav-auth-area" class="nav-auth">
+        <a class="btn btn-primary btn-sm" href="auth.html">Войти</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <section class="section" aria-labelledby="auth-title">
+        <h1 id="auth-title">Вход и регистрация</h1>
+        <p class="lead">
+          Войдите в свой профиль или зарегистрируйтесь, чтобы вести личный дневник тренировок.
+          Пароли надёжно защищены с помощью хеширования bcrypt и не хранятся в открытом виде.
+        </p>
+        <div id="auth-already-logged" class="status-box status-success is-hidden" role="status"></div>
+
+        <div class="two-col">
+          <div class="panel">
+            <h2>Вход в аккаунт</h2>
+            <div class="demo-box">
+              <p><strong>Демо-аккаунт (уже с 5 тренировками):</strong><br>
+              Почта: <code>demo@fitlog.ru</code> · Пароль: <code>Demo1234!</code></p>
+              <button type="button" id="fill-demo-btn" class="btn btn-secondary btn-sm">Подставить демо-данные</button>
+            </div>
+            <form id="login-form" class="form-grid" action="auth.html" method="post" novalidate>
+              <div class="form-field">
+                <label for="login-email">Электронная почта</label>
+                <input type="email" id="login-email" name="email" autocomplete="email" placeholder="demo@fitlog.ru" data-error-id="err-login-email" aria-describedby="err-login-email" required>
+                <span id="err-login-email" class="field-error is-hidden" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="login-password">Пароль</label>
+                <input type="password" id="login-password" name="password" autocomplete="current-password" placeholder="Введите пароль" data-error-id="err-login-password" aria-describedby="err-login-password" required>
+                <span id="err-login-password" class="field-error is-hidden" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Войти</button>
+              <div id="login-status" class="status-box is-hidden" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h2>Регистрация нового пользователя</h2>
+            <form id="register-form" class="form-grid" action="auth.html" method="post" novalidate>
+              <div class="form-field">
+                <label for="reg-username">Имя</label>
+                <input type="text" id="reg-username" name="username" autocomplete="name" minlength="2" maxlength="60" placeholder="Анна" data-error-id="err-reg-username" aria-describedby="err-reg-username" required>
+                <span id="err-reg-username" class="field-error is-hidden" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="reg-email">Электронная почта</label>
+                <input type="email" id="reg-email" name="email" autocomplete="email" placeholder="anna@example.ru" data-error-id="err-reg-email" aria-describedby="err-reg-email" required>
+                <span id="err-reg-email" class="field-error is-hidden" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="reg-password">Пароль (от 6 символов)</label>
+                <input type="password" id="reg-password" name="password" autocomplete="new-password" minlength="6" maxlength="72" placeholder="Придумайте пароль" data-error-id="err-reg-password" aria-describedby="err-reg-password" required>
+                <span id="err-reg-password" class="field-error is-hidden" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="reg-password-confirm">Повторите пароль</label>
+                <input type="password" id="reg-password-confirm" name="password_confirm" autocomplete="new-password" minlength="6" maxlength="72" placeholder="Повторите пароль" data-error-id="err-reg-password-confirm" aria-describedby="err-reg-password-confirm" required>
+                <span id="err-reg-password-confirm" class="field-error is-hidden" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Создать аккаунт</button>
+              <div id="register-status" class="status-box is-hidden" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>FitLog</strong> — дневник тренировок на FastAPI и SQLite. Вариант 24.</p>
+      <ul class="footer-links">
+        <li><a href="catalog.html">Каталог упражнений</a></li>
+        <li><a href="diary.html">Мой дневник</a></li>
+        <li><a href="/docs">Документация API</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Личный дневник тренировок FitLog с сохранением в SQLite, редактированием и удалением записей.">
+  <title>Мой дневник тренировок — FitLog</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html" aria-label="FitLog — на главную страницу">
+        <img src="img/logo.svg" alt="Логотип FitLog — дневник тренировок" width="44" height="44">
+        <span class="brand-name">Fit<span class="brand-accent">Log</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Главная</a></li>
+          <li><a class="nav-link" href="catalog.html">Упражнения</a></li>
+          <li><a class="nav-link" href="exercise.html">Разбор техники</a></li>
+          <li><a class="nav-link" href="diary.html" aria-current="page">Мой дневник</a></li>
+          <li><a class="nav-link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+      <div id="nav-auth-area" class="nav-auth">
+        <a class="btn btn-primary btn-sm" href="auth.html">Войти</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <section class="section" aria-labelledby="diary-title">
+        <h1 id="diary-title">Мой дневник тренировок</h1>
+        <p class="lead">
+          Личные записи хранятся в базе данных SQLite и доступны только после входа в учётную запись.
+        </p>
+
+        <div id="diary-guest-banner" class="panel is-hidden">
+          <h2>Требуется вход в аккаунт</h2>
+          <p class="muted">
+            Чтобы добавлять, редактировать и удалять свои тренировки с сохранением на сервере, войдите в аккаунт или создайте новый профиль.
+          </p>
+          <div class="actions-row">
+            <a class="btn btn-primary" href="auth.html">Войти или зарегистрироваться</a>
+            <a class="btn btn-secondary" href="catalog.html">Смотреть каталог упражнений</a>
+          </div>
+        </div>
+      </section>
+
+      <div id="diary-auth-content">
+        <section class="section" aria-label="Итоговые показатели">
+          <div class="summary-grid">
+            <article class="summary-card">
+              <p class="summary-label">Записей в дневнике</p>
+              <p id="stat-workouts-count" class="summary-value">0</p>
+            </article>
+            <article class="summary-card">
+              <p class="summary-label">Суммарный тоннаж</p>
+              <p id="stat-tonnage" class="summary-value">0 кг</p>
+            </article>
+            <article class="summary-card">
+              <p class="summary-label">Выполнено подходов</p>
+              <p id="stat-sets" class="summary-value">0</p>
+            </article>
+            <article class="summary-card">
+              <p class="summary-label">Последний тоннаж</p>
+              <p id="stat-last-tonnage" class="summary-value">0 кг</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section two-col" aria-labelledby="add-entry-title">
+          <div class="panel">
+            <h2 id="add-entry-title">Новая запись тренировки</h2>
+            <form id="workout-form" class="form-grid" action="diary.html" method="post" novalidate>
+              <div class="form-field">
+                <label for="workout-date">Дата тренировки</label>
+                <input type="date" id="workout-date" name="workout_date" data-error-id="err-workout-date" aria-describedby="err-workout-date" required>
+                <span id="err-workout-date" class="field-error is-hidden" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="workout-exercise">Упражнение</label>
+                <select id="workout-exercise" name="exercise_id" data-error-id="err-workout-exercise" aria-describedby="err-workout-exercise" required>
+                  <option value="">Загрузка упражнений...</option>
+                </select>
+                <span id="err-workout-exercise" class="field-error is-hidden" role="alert"></span>
+              </div>
+
+              <div class="form-grid form-grid-2">
+                <div class="form-field">
+                  <label for="workout-weight">Рабочий вес (кг)</label>
+                  <input type="number" id="workout-weight" name="weight" min="0" max="500" step="0.5" placeholder="Например, 55" data-error-id="err-workout-weight" aria-describedby="err-workout-weight" required>
+                  <span id="err-workout-weight" class="field-error is-hidden" role="alert"></span>
+                </div>
+                <div class="form-field">
+                  <label for="workout-sets">Количество подходов</label>
+                  <input type="number" id="workout-sets" name="sets" min="1" max="20" value="4" data-error-id="err-workout-sets" aria-describedby="err-workout-sets" required>
+                  <span id="err-workout-sets" class="field-error is-hidden" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="workout-reps">Повторений в подходе</label>
+                <input type="number" id="workout-reps" name="reps" min="1" max="100" value="8" data-error-id="err-workout-reps" aria-describedby="err-workout-reps" required>
+                <span id="err-workout-reps" class="field-error is-hidden" role="alert"></span>
+              </div>
+
+              <fieldset class="fieldset">
+                <legend>Оценка интенсивности</legend>
+                <div class="radio-group">
+                  <label class="form-check">
+                    <input type="radio" name="intensity" value="light">
+                    <span>Лёгкая</span>
+                  </label>
+                  <label class="form-check">
+                    <input type="radio" name="intensity" value="medium" checked>
+                    <span>Средняя</span>
+                  </label>
+                  <label class="form-check">
+                    <input type="radio" name="intensity" value="hard">
+                    <span>Высокая</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="form-field">
+                <label for="workout-note">Заметка о самочувствии</label>
+                <textarea id="workout-note" name="note" placeholder="Например: последний подход дался с запасом, можно добавить 2,5 кг"></textarea>
+              </div>
+
+              <div class="actions-row">
+                <button type="submit" id="workout-submit-btn" class="btn btn-primary">Сохранить запись</button>
+                <button type="button" id="workout-cancel-edit" class="btn btn-secondary is-hidden">Отменить редактирование</button>
+              </div>
+              <div id="workout-form-status" class="status-box is-hidden" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <aside class="panel" aria-labelledby="dynamics-title">
+            <h2 id="dynamics-title">Динамика последних весов</h2>
+            <p class="muted">Строится автоматически на основе ваших последних сохранённых тренировок:</p>
+            <div id="dynamics-empty" class="status-box status-empty is-hidden" role="status">
+              <span>Добавьте хотя бы одну тренировку, чтобы увидеть динамику весов.</span>
+            </div>
+            <ul id="dynamics-list" class="progress-list"></ul>
+          </aside>
+        </section>
+
+        <section class="section" aria-labelledby="history-title">
+          <h2 id="history-title">История тренировок (SQLite)</h2>
+          <div id="workouts-empty" class="status-box status-empty is-hidden" role="status">
+            <span>В вашем дневнике пока нет записей. Добавьте первую тренировку через форму выше.</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Дата</th>
+                  <th scope="col">Упражнение</th>
+                  <th scope="col">Вес</th>
+                  <th scope="col">Подходы × Повторения</th>
+                  <th scope="col">Тоннаж</th>
+                  <th scope="col">Интенсивность</th>
+                  <th scope="col">Действия</th>
+                </tr>
+              </thead>
+              <tbody id="workouts-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>FitLog</strong> — дневник тренировок на FastAPI и SQLite. Вариант 24.</p>
+      <ul class="footer-links">
+        <li><a href="catalog.html">Каталог упражнений</a></li>
+        <li><a href="diary.html">Мой дневник</a></li>
+        <li><a href="/docs">Документация API</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

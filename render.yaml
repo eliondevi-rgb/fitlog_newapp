@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: fitlog-workout-diary
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DB_PATH
+        value: /app/data/fitlog.db
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: SESSION_TTL_HOURS
+        value: "168"

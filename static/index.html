@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FitLog — веб-приложение для учёта тренировок на FastAPI и SQLite.">
+  <title>Главная — дневник тренировок — FitLog</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html" aria-label="FitLog — на главную страницу">
+        <img src="img/logo.svg" alt="Логотип FitLog — дневник тренировок" width="44" height="44">
+        <span class="brand-name">Fit<span class="brand-accent">Log</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html" aria-current="page">Главная</a></li>
+          <li><a class="nav-link" href="catalog.html">Упражнения</a></li>
+          <li><a class="nav-link" href="exercise.html">Разбор техники</a></li>
+          <li><a class="nav-link" href="diary.html">Мой дневник</a></li>
+          <li><a class="nav-link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+      <div id="nav-auth-area" class="nav-auth">
+        <a class="btn btn-primary btn-sm" href="auth.html">Войти</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <section class="section hero" aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title">Дневник тренировок FitLog</h1>
+          <p class="lead">
+            Веб-приложение с серверной частью на FastAPI и базой данных SQLite: фиксируйте силовые и кардиотренировки,
+            изучайте технику упражнений и сохраняйте личный прогресс в учётной записи.
+          </p>
+          <div class="actions-row">
+            <a class="btn btn-primary" href="diary.html">Открыть дневник тренировок</a>
+            <a class="btn btn-secondary" href="catalog.html">Смотреть каталог упражнений</a>
+            <a class="btn btn-secondary" href="auth.html">Вход и регистрация</a>
+          </div>
+        </div>
+        <ul class="hero-stats" aria-label="Возможности сервиса">
+          <li class="stat-tile">
+            <span id="hero-exercises-count" class="stat-value">15</span>
+            <span class="stat-label">упражнений в базе SQLite</span>
+          </li>
+          <li class="stat-tile">
+            <span class="stat-value">7</span>
+            <span class="stat-label">основных групп мышц</span>
+          </li>
+          <li class="stat-tile">
+            <span class="stat-value">CRUD</span>
+            <span class="stat-label">сохранение записей в БД</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="weather-widget" class="section weather-panel" aria-labelledby="weather-title">
+        <div class="weather-header">
+          <div>
+            <h2 id="weather-title">Погода для уличной тренировки</h2>
+            <p class="muted">Актуальные данные загружаются из внешнего сервиса Open-Meteo API.</p>
+          </div>
+          <div class="weather-controls">
+            <div class="form-field">
+              <label for="weather-city">Город</label>
+              <select id="weather-city" name="city">
+                <option value="spb">Санкт-Петербург</option>
+                <option value="msk">Москва</option>
+                <option value="kzn">Казань</option>
+                <option value="sochi">Сочи</option>
+              </select>
+            </div>
+            <button type="button" id="weather-refresh" class="btn btn-secondary">Обновить</button>
+          </div>
+        </div>
+
+        <div id="weather-loading" class="status-box status-loading" role="status" aria-live="polite">
+          <span>Загружаем актуальный прогноз погоды...</span>
+        </div>
+
+        <div id="weather-success" class="is-hidden">
+          <ul class="weather-metrics" aria-label="Погодные показатели">
+            <li class="weather-metric">
+              <span class="weather-metric-label">Температура</span>
+              <span id="weather-temp" class="weather-metric-value">—</span>
+            </li>
+            <li class="weather-metric">
+              <span class="weather-metric-label">Ощущается как</span>
+              <span id="weather-feels" class="weather-metric-value">—</span>
+            </li>
+            <li class="weather-metric">
+              <span class="weather-metric-label">Ветер</span>
+              <span id="weather-wind" class="weather-metric-value">—</span>
+            </li>
+            <li class="weather-metric">
+              <span class="weather-metric-label">Условия</span>
+              <span id="weather-desc" class="weather-metric-value">—</span>
+            </li>
+          </ul>
+          <p id="weather-advice" class="weather-advice"></p>
+          <p id="weather-updated" class="form-hint"></p>
+        </div>
+
+        <div id="weather-empty" class="status-box status-empty is-hidden" role="status">
+          <span>Сервис Open-Meteo не вернул текущих данных для выбранного города.</span>
+        </div>
+
+        <div id="weather-error" class="status-box status-error is-hidden" role="alert">
+          <span id="weather-error-text">Не удалось загрузить данные о погоде.</span>
+          <button type="button" id="weather-retry" class="btn btn-secondary">Повторить</button>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="popular-title">
+        <div class="section-header">
+          <div>
+            <h2 id="popular-title">Популярные упражнения</h2>
+            <p class="muted">Загружаются с сервера из таблицы exercises базы данных SQLite.</p>
+          </div>
+          <a id="home-all-exercises-link" class="btn btn-secondary" href="catalog.html">Все 15 упражнений в каталоге</a>
+        </div>
+        <div id="home-popular-grid" class="cards-grid"></div>
+      </section>
+
+      <section class="section" aria-labelledby="how-title">
+        <h2 id="how-title">Как вести дневник эффективно</h2>
+        <ol class="steps-grid">
+          <li class="step-card">
+            <h3>1. Создайте аккаунт</h3>
+            <p class="muted">Зарегистрируйтесь или войдите в демо-профиль — пароль хранится на сервере в виде хеша bcrypt.</p>
+          </li>
+          <li class="step-card">
+            <h3>2. Записывайте тренировки</h3>
+            <p class="muted">Добавляйте, изменяйте и удаляйте записи: все изменения сохраняются в базе данных SQLite.</p>
+          </li>
+          <li class="step-card">
+            <h3>3. Следите за прогрессом</h3>
+            <p class="muted">Сводка тоннажа и график рабочего веса пересчитываются на сервере автоматически.</p>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>FitLog</strong> — дневник тренировок на FastAPI и SQLite. Вариант 24.</p>
+      <ul class="footer-links">
+        <li><a href="catalog.html">Каталог упражнений</a></li>
+        <li><a href="diary.html">Мой дневник</a></li>
+        <li><a href="/docs">Документация API</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

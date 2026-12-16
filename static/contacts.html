@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Контактная информация FitLog и форма обратной связи с сохранением в SQLite.">
+  <title>Контакты — FitLog</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html" aria-label="FitLog — на главную страницу">
+        <img src="img/logo.svg" alt="Логотип FitLog — дневник тренировок" width="44" height="44">
+        <span class="brand-name">Fit<span class="brand-accent">Log</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Главная</a></li>
+          <li><a class="nav-link" href="catalog.html">Упражнения</a></li>
+          <li><a class="nav-link" href="exercise.html">Разбор техники</a></li>
+          <li><a class="nav-link" href="diary.html">Мой дневник</a></li>
+          <li><a class="nav-link" href="contacts.html" aria-current="page">Контакты</a></li>
+        </ul>
+      </nav>
+      <div id="nav-auth-area" class="nav-auth">
+        <a class="btn btn-primary btn-sm" href="auth.html">Войти</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <section class="section" aria-labelledby="contacts-title">
+        <h1 id="contacts-title">Контакты и обратная связь</h1>
+        <p class="lead">
+          <strong>«Прогресс начинается с первой записи»</strong> — отправьте вопрос или предложение,
+          и обращение сохранится в базе данных сервера.
+        </p>
+
+        <div class="two-col">
+          <div class="panel">
+            <h2>Контактная информация</h2>
+            <address class="contact-address">
+              <ul class="contact-list">
+                <li><strong>Адрес:</strong> 190005, г. Санкт-Петербург, ул. 1-я Красноармейская, д. 1</li>
+                <li><strong>Телефон:</strong> <a href="tel:+78123162026">+7 (812) 316-20-26</a></li>
+                <li><strong>Электронная почта:</strong> <a href="mailto:support@fitlog-study.ru">support@fitlog-study.ru</a></li>
+                <li><strong>Режим работы поддержки:</strong> Пн–Пт с 09:00 до 18:00 (МСК)</li>
+              </ul>
+            </address>
+            <p class="muted">
+              Учебный веб-проект разработан в рамках дисциплины «Введение в интернет-технологии» (Вариант № 24 — Дневник тренировок).
+            </p>
+          </div>
+
+          <div class="panel">
+            <h2>Написать сообщение</h2>
+            <form id="contact-form" class="form-grid" action="contacts.html" method="post" novalidate>
+              <div class="form-field">
+                <label for="contact-name">Ваше имя</label>
+                <input type="text" id="contact-name" name="name" minlength="2" maxlength="60" placeholder="Анна" data-error-id="err-contact-name" aria-describedby="err-contact-name" required>
+                <span id="err-contact-name" class="field-error is-hidden" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-email">Электронная почта</label>
+                <input type="email" id="contact-email" name="email" placeholder="anna@example.ru" data-error-id="err-contact-email" aria-describedby="err-contact-email" required>
+                <span id="err-contact-email" class="field-error is-hidden" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-topic">Тема обращения</label>
+                <select id="contact-topic" name="topic">
+                  <option value="exercise">Предложить новое упражнение</option>
+                  <option value="bug">Сообщить об ошибке</option>
+                  <option value="question">Вопрос по работе дневника</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-message">Сообщение</label>
+                <textarea id="contact-message" name="message" minlength="10" maxlength="1000" placeholder="Опишите ваш вопрос или предложение" data-error-id="err-contact-message" aria-describedby="err-contact-message" required></textarea>
+                <span id="err-contact-message" class="field-error is-hidden" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-check">
+                  <input type="checkbox" id="contact-consent" name="consent" data-error-id="err-contact-consent" aria-describedby="err-contact-consent" required>
+                  <span>Соглашаюсь на обработку указанных контактных данных для получения ответа</span>
+                </label>
+                <span id="err-contact-consent" class="field-error is-hidden" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Отправить сообщение</button>
+              <div id="contact-form-status" class="status-box is-hidden" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>FitLog</strong> — дневник тренировок на FastAPI и SQLite. Вариант 24.</p>
+      <ul class="footer-links">
+        <li><a href="catalog.html">Каталог упражнений</a></li>
+        <li><a href="diary.html">Мой дневник</a></li>
+        <li><a href="/docs">Документация API</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

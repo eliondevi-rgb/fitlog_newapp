@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог из 15 упражнений в базе данных SQLite с серверной фильтрацией и сортировкой.">
+  <title>Каталог упражнений — FitLog</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html" aria-label="FitLog — на главную страницу">
+        <img src="img/logo.svg" alt="Логотип FitLog — дневник тренировок" width="44" height="44">
+        <span class="brand-name">Fit<span class="brand-accent">Log</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Главная</a></li>
+          <li><a class="nav-link" href="catalog.html" aria-current="page">Упражнения</a></li>
+          <li><a class="nav-link" href="exercise.html">Разбор техники</a></li>
+          <li><a class="nav-link" href="diary.html">Мой дневник</a></li>
+          <li><a class="nav-link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+      <div id="nav-auth-area" class="nav-auth">
+        <a class="btn btn-primary btn-sm" href="auth.html">Войти</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <section class="section" aria-labelledby="catalog-title">
+        <h1 id="catalog-title">Каталог упражнений</h1>
+        <p class="lead">
+          Пятнадцать упражнений из базы данных SQLite. Поиск, фильтрация и сортировка выполняются через REST API сервера.
+        </p>
+
+        <form id="catalog-filter-form" class="panel filter-form" action="catalog.html" method="get" aria-label="Фильтрация и сортировка упражнений">
+          <div class="form-field">
+            <label for="search-query">Поиск по названию</label>
+            <input type="search" id="search-query" name="q" placeholder="Например, приседания">
+          </div>
+
+          <div class="form-field">
+            <label for="filter-muscle">Группа мышц</label>
+            <select id="filter-muscle" name="muscle">
+              <option value="all">Все группы</option>
+              <option value="Ноги">Ноги</option>
+              <option value="Грудь">Грудь</option>
+              <option value="Спина">Спина</option>
+              <option value="Плечи">Плечи</option>
+              <option value="Руки">Руки</option>
+              <option value="Кор">Кор</option>
+              <option value="Кардио">Кардио</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="filter-level">Сложность</label>
+            <select id="filter-level" name="level">
+              <option value="all">Любой уровень</option>
+              <option value="Начальный">Начальный</option>
+              <option value="Средний">Средний</option>
+              <option value="Продвинутый">Продвинутый</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="sort-by">Сортировка</label>
+            <select id="sort-by" name="sort">
+              <option value="default">По умолчанию</option>
+              <option value="name-asc">По названию (А–Я)</option>
+              <option value="name-desc">По названию (Я–А)</option>
+              <option value="level">По сложности</option>
+            </select>
+          </div>
+
+          <div class="filter-actions">
+            <button type="submit" class="btn btn-primary">Применить</button>
+            <button type="button" id="filter-reset" class="btn btn-secondary">Сбросить</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="section" aria-labelledby="list-title">
+        <h2 id="list-title">Загрузка каталога упражнений...</h2>
+        <div id="catalog-loading" class="status-box status-loading" role="status">
+          <span>Загружаем упражнения с сервера...</span>
+        </div>
+        <div id="catalog-error" class="status-box status-error is-hidden" role="alert"></div>
+        <div id="catalog-empty" class="status-box status-empty is-hidden" role="status">
+          <span>По заданным условиям упражнения не найдены. Попробуйте изменить фильтры или сбросить поиск.</span>
+        </div>
+        <div id="catalog-grid" class="cards-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>FitLog</strong> — дневник тренировок на FastAPI и SQLite. Вариант 24.</p>
+      <ul class="footer-links">
+        <li><a href="catalog.html">Каталог упражнений</a></li>
+        <li><a href="diary.html">Мой дневник</a></li>
+        <li><a href="/docs">Документация API</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

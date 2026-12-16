@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Подробная карточка упражнения из базы данных SQLite.">
+  <title>Разбор техники упражнения — FitLog</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html" aria-label="FitLog — на главную страницу">
+        <img src="img/logo.svg" alt="Логотип FitLog — дневник тренировок" width="44" height="44">
+        <span class="brand-name">Fit<span class="brand-accent">Log</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Главная</a></li>
+          <li><a class="nav-link" href="catalog.html">Упражнения</a></li>
+          <li><a class="nav-link" href="exercise.html" aria-current="page">Разбор техники</a></li>
+          <li><a class="nav-link" href="diary.html">Мой дневник</a></li>
+          <li><a class="nav-link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+      <div id="nav-auth-area" class="nav-auth">
+        <a class="btn btn-primary btn-sm" href="auth.html">Войти</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигация по разделу">
+        <ol>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог упражнений</a></li>
+          <li id="breadcrumb-current" aria-current="page">Разбор упражнения</li>
+        </ol>
+      </nav>
+
+      <div id="exercise-error" class="status-box status-error is-hidden" role="alert"></div>
+
+      <article class="section" aria-labelledby="exercise-title">
+        <h1 id="exercise-title">Загрузка упражнения...</h1>
+        <p id="exercise-lead" class="lead">Получаем данные из базы SQLite...</p>
+
+        <div class="detail-layout">
+          <figure class="detail-figure">
+            <img id="exercise-img" src="img/ex-01.svg" alt="Иллюстрация упражнения" width="600" height="400">
+            <figcaption id="exercise-caption">Схема выполнения упражнения.</figcaption>
+          </figure>
+
+          <div class="panel">
+            <h2>Основные характеристики</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Параметр</th>
+                    <th scope="col">Значение</th>
+                  </tr>
+                </thead>
+                <tbody id="exercise-specs"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <section class="section two-col" aria-labelledby="technique-title">
+        <div class="panel">
+          <h2 id="technique-title">Техника выполнения по шагам</h2>
+          <ol id="exercise-steps"></ol>
+          <div class="actions-row">
+            <a id="exercise-log-link" class="btn btn-primary" href="diary.html?exercise=1">Записать тренировку с этим упражнением</a>
+            <a class="btn btn-secondary" href="catalog.html">Вернуться в каталог упражнений</a>
+          </div>
+        </div>
+
+        <aside class="panel" aria-labelledby="mistakes-title">
+          <h2 id="mistakes-title">Частые ошибки</h2>
+          <ul id="exercise-mistakes"></ul>
+
+          <details class="tips-box">
+            <summary>Рекомендации по безопасности и разминке</summary>
+            <p id="exercise-safety"></p>
+          </details>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>FitLog</strong> — дневник тренировок на FastAPI и SQLite. Вариант 24.</p>
+      <ul class="footer-links">
+        <li><a href="catalog.html">Каталог упражнений</a></li>
+        <li><a href="diary.html">Мой дневник</a></li>
+        <li><a href="/docs">Документация API</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
